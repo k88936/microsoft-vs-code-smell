@@ -1,21 +1,81 @@
-"""A minimal typed Subject/Observer pair.
+"""Event support for this practice, ported from Unity's ``UnityEvent``.
 
-The design follows the event system of Panda3D, a real Python game engine:
-https://github.com/panda3d/panda3d/blob/master/direct/src/showbase/Messenger.py
+Unity ships ``UnityEvent<T0>`` in ``UnityEngine.Events`` and uses it all over
+the engine to wire gameplay callbacks without coupling systems together:
 
-Panda3D keys the acceptors of an event by their object (a second ``accept``
-replaces the callback of that object), treats unsubscribing a non-subscriber as
-a no-op, and dispatches over a snapshot of the acceptor list so that a handler
-may subscribe or unsubscribe while the event is being sent.
-Here a ``Subject`` instance carries exactly one kind of event, so the event name
-becomes the ``EventT`` type parameter instead of a dict key.
+* https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html
+* https://github.com/Unity-Technologies/UnityCsReference/blob/master/artifacts/generated/UnityEvent/UnityEvent_1.cs
+* https://github.com/Unity-Technologies/UnityCsReference/blob/master/Runtime/Export/UnityEvent/UnityEvent.cs
+
+What is kept from the original:
+
+* ``AddListener`` / ``RemoveListener`` / ``RemoveAllListeners`` / ``Invoke``
+  keep their meaning and their names, written in Python style.
+* ``AddListener`` appends, so the same callable may be registered twice and is
+  then invoked twice; ``RemoveListener`` drops every registration of it.
+* ``RemoveListener`` on a listener that was never added is a no-op.
+* ``invoke`` delivers to a snapshot taken by ``PrepareInvoke``. A listener
+  added while an event is being delivered only runs on the next invoke, and a
+  listener removed while it is being delivered still runs in this one.
+
+What is dropped, because Python has no counterpart:
+
+* C# identifies a listener by target object + ``MethodInfo``; here a listener
+  is simply a callable, so it is identified by the callable itself.
+* The persistent-listener half (the inspector/serialization API) and
+  ``AllowInvoke``, which skips listeners whose ``UnityEngine.Object`` target
+  was destroyed.
+
+The practice talks about a Subject notifying its Observers. That vocabulary is
+kept as a thin layer on top of the port, so both spellings work.
 """
 
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar
+from typing import Callable, Generic, TypeVar
 
 
 EventT = TypeVar("EventT")
+
+
+class UnityEvent(Generic[EventT]):
+    """Python port of Unity's ``UnityEvent<T0>``."""
+
+    def __init__(self) -> None:
+        self._listeners: list[Callable[[EventT], None]] = []
+        # Unity's InvokableCallList: m_RuntimeCalls / m_ExecutingCalls / m_NeedsUpdate
+        self._executing: list[Callable[[EventT], None]] = []
+        self._needs_update = True
+
+    def add_listener(self, listener: Callable[[EventT], None]) -> None:
+        """Add a listener; the same callable may be added more than once."""
+        self._listeners.append(listener)
+        self._needs_update = True
+
+    def remove_listener(self, listener: Callable[[EventT], None]) -> None:
+        """Remove every registration of ``listener``; a no-op when absent."""
+        self._listeners = [current for current in self._listeners if current != listener]
+        # Unity rebuilds the executing list right away so the removed listener
+        # is not kept alive by the snapshot of an ongoing invoke.
+        self._executing = list(self._listeners)
+        self._needs_update = False
+
+    def remove_all_listeners(self) -> None:
+        """Remove every listener, like UnityEvent.RemoveAllListeners."""
+        self._listeners.clear()
+        self._executing = []
+        self._needs_update = False
+
+    def invoke(self, event: EventT) -> None:
+        """Send ``event`` to the listeners registered when the invoke started."""
+        calls = self._prepare_invoke()
+        for index in range(len(calls)):
+            calls[index](event)
+
+    def _prepare_invoke(self) -> list[Callable[[EventT], None]]:
+        if self._needs_update:
+            self._executing = list(self._listeners)
+            self._needs_update = False
+        return self._executing
 
 
 class Observer(ABC, Generic[EventT]):
@@ -26,33 +86,18 @@ class Observer(ABC, Generic[EventT]):
         """Handle one event."""
 
 
-class Subject(Generic[EventT]):
-    """Keeps the observers of one event type and delivers events to them."""
+class Subject(UnityEvent[EventT]):
+    """Subject/Observer spelling of the UnityEvent above.
 
-    def __init__(self) -> None:
-        self._observers: list[Observer[EventT]] = []
+    An observer subscribes through its bound ``on_notify`` method, which plays
+    the role of the ``UnityAction`` passed to ``UnityEvent.AddListener``.
+    """
 
     def add_observer(self, observer: Observer[EventT]) -> None:
-        """Subscribe ``observer``; subscribing twice has no extra effect."""
-        if not self._has_observer(observer):
-            self._observers.append(observer)
+        self.add_listener(observer.on_notify)
 
     def remove_observer(self, observer: Observer[EventT]) -> None:
-        """Unsubscribe ``observer``; safe to call when it is not subscribed."""
-        for index, current in enumerate(self._observers):
-            if current is observer:
-                del self._observers[index]
-                return
+        self.remove_listener(observer.on_notify)
 
     def notify(self, event: EventT) -> None:
-        """Send ``event`` to every observer subscribed when the send starts.
-
-        Iterating over a snapshot means a handler may safely subscribe or
-        unsubscribe while the event is being dispatched.
-        """
-        for observer in tuple(self._observers):
-            if self._has_observer(observer):
-                observer.on_notify(event)
-
-    def _has_observer(self, observer: Observer[EventT]) -> bool:
-        return any(current is observer for current in self._observers)
+        self.invoke(event)
