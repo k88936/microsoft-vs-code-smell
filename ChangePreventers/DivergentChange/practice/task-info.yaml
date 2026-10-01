@@ -87,3 +87,6 @@ files:
       - offset: 5998
         length: 31
         placeholder_text: self.camera_zoom
+  - name: tests/refactor_test.py
+    visible: false
+    propagatable: false
