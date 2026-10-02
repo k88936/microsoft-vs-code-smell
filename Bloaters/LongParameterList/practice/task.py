@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+
 @dataclass
 class Achievement:
     home_lawn_security: bool
@@ -7,15 +8,18 @@ class Achievement:
     sunny_days: bool
 
 
-
-
 def print_achievement(user_name: str, achievement: Achievement) -> None:
     score = evaluate_achievement(achievement)
     print(f"{user_name}\n"
-          f"home_lawn_security: {achievement.home_lawn_security},\n"
-          f"roll_some_heads: {achievement.roll_some_heads},\n"
-          f"sunny_days: {achievement.sunny_days},\n"
-          f"score {score}\n")
+          f"home_lawn_security: {achievement.home_lawn_security}, \n"
+          f"roll_some_heads: {achievement.roll_some_heads}, \n"
+          f"sunny_days: {achievement.sunny_days}, \n"
+          f"score: {score}\n")
+
+
+def announce_new_achievement(user_name: str, achievement: Achievement) -> None:
+    score = evaluate_achievement(achievement)
+    print(f"New achievement unlocked for {user_name}! Total score: {score}")
 
 
 def evaluate_achievement(achievement: Achievement) -> int:
@@ -39,3 +43,4 @@ if __name__ == "__main__":
                               roll_some_heads=roll_some_heads,
                               sunny_days=sunny_days)
     print_achievement(user_name, achievement)
+    announce_new_achievement(user_name, achievement)

@@ -6,13 +6,13 @@ In Plants vs. Zombies, there is an achievement page, each achievement could be s
 <img src="../../../res/some_achievement.jpeg" width="400">
 
 
-we have functions to print achievement, to evaluate the achievement score.
+Several functions pass the same group of booleans around as separate parameters. They print an achievement and evaluate its score:
 ```text
 Crazy Dave
 home_lawn_security: True,
 roll_some_heads: False,
 sunny_days: True,
-score 5
+score: 5
 ```
 # Task
 
