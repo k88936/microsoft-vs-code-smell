@@ -13,10 +13,11 @@ files:
       - offset: 463
         length: 38
         placeholder_text: "ExternalGenerationCallParam(req.model, req.prompt, req.size)"
-      - offset: 727
-        length: 601
-        placeholder_text: |
-          # TODO convert a typed request to the provider call parameters
+      - offset: 828
+        length: 499
+        placeholder_text: |2-
+              # TODO convert a typed request to the provider call parameters
+              pass
       - offset: 2127
         length: 55
         placeholder_text: |2-

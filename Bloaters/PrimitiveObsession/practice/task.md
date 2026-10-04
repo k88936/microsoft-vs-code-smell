@@ -29,5 +29,7 @@ And our service crashed midnight.
 
 Not only to fix this, we should prevent such bugs once for all:
 
-* refactor `GenerationRequest`: make `model` field an enum `GenerationModel` size a struct `GenerationSize`
-* write a convert func from `GenerationRequest` to `ExternalGenerationCallParam`
+* refactor `GenerationRequest`: make the `model` field an enum `GenerationModel` and `size` a struct `GenerationSize`
+* write a convert func from `GenerationRequest` to `ExternalGenerationCallParam`, named
+  `to_external_generation_call_param`
+* raise a `ValueError` from that convert func when a `NANO_BANANA_2` request is not square
