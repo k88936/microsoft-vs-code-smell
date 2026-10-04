@@ -15,7 +15,6 @@ class Car:
             raise RuntimeError("Invalid gear")
         self._gear = value
 
-
     def start(self) -> None:
         self.engine_started = True
         self.brake = False
