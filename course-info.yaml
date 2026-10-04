@@ -4,9 +4,8 @@ language: English
 summary: a course on code smell and refactor. written in python
 vendor:
   name: k88936
-  email: kvtodev@outlook.com
 programming_language: Python
-environment: pytest
+environment: unittest
 content:
   - RefactoringAndItsPurpose
   - Bloaters
