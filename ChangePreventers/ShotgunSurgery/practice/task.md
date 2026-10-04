@@ -28,8 +28,6 @@ let us start from its [test cases](tests/regression_test.py) and we can see:
  your sports reservation score is: 100
 ```
 
-(ps: this should have been a web demo project, for demo purpose, we continue to use python)
-
 # Task
 
 Think about this: our *Crazy Dave* wants to support another 3 languages and add 4 new features:

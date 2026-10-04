@@ -37,7 +37,7 @@ def t(key: I18nKey, **params: object) -> str:
     match _current_lang:
         case I18nLanguage.EN:
             template = entry.en
-        case I18nLanguage.ZH:
+        case _:
             template = entry.zh
 
     if not params:

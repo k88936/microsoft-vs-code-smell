@@ -12,8 +12,8 @@ files:
         placeholder_text: |2-
               # TODO
               return (
-                f"{profile.name}, 你的宿舍评分为: {info["score"]}\n 你的宿舍是{info["stars"]}星好宿舍" if lang == "zh"
-                else f"{profile.name}, your dorm score is: {info["score"]}\n your dorm is {info["stars"]} stars")
+                f"{profile.name}, 你的宿舍评分为: {info['score']}\n 你的宿舍是{info['stars']}星好宿舍" if lang == "zh"
+                else f"{profile.name}, your dorm score is: {info['score']}\n your dorm is {info['stars']} stars")
       - offset: 718
         length: 271
         placeholder_text: |2-
