@@ -12,6 +12,8 @@ from test_utils import (
     has_variable_assignment_in_func_def,
 )
 
+from Minigames.Loops.practice.task import Stream  # noqa: E402
+
 SOURCE_PATH = Path(__file__).resolve().parents[1] / "task.py"
 
 
@@ -80,6 +82,30 @@ class LoopsToStreamsRefactorTest(unittest.TestCase):
         for required_name in ("sunshine_to_peanut", "peanut_to_fireball", "fireball_to_damage"):
             self.assertIn(required_name, names_in_func,
                           f"compute_damage_from_sunshine should reference {required_name}")
+
+    def test_stream_is_lazy_and_chainable(self) -> None:
+        """Building a pipeline must not consume elements; only a terminal op does."""
+        seen: list[int] = []
+
+        def record(value: int) -> int:
+            seen.append(value)
+            return value
+
+        stream = (Stream([1, 2, 3, 4, 5])
+                  .map(record)
+                  .filter(lambda x: x % 2 == 0)
+                  .map(lambda x: x * 10))
+
+        self.assertEqual(seen, [], "map/filter must be lazy and not run before reduce")
+        self.assertEqual(stream.reduce(lambda acc, x: acc + x, 0), 60)
+        self.assertEqual(seen, [1, 2, 3, 4, 5], "reduce must drive the whole pipeline")
+
+    def test_stream_is_consumed_after_reduce(self) -> None:
+        """A reduce consumes the stream; later reads must find it exhausted."""
+        stream = Stream([1, 2, 3, 4]).filter(lambda x: x > 2)
+
+        self.assertEqual(stream.reduce(lambda acc, x: acc + x, 0), 7)
+        self.assertEqual(stream.collect(), [], "elements must be consumed after reduce")
 
     def test_stream_map_method_exists(self) -> None:
         """Stream.map method must exist."""

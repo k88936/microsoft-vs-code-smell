@@ -4,13 +4,12 @@ files:
   - name: task.py
     visible: true
     placeholders:
-      - offset: 1532
-        length: 46
-        placeholder_text: |2
-                  # TODO impl the filter operation with built-in filter
-      - offset: 1862
-        length: 287
-        placeholder_text: |2
+      - offset: 1418
+        length: 37
+        placeholder_text: "# TODO impl the filter operation with built-in filter"
+      - offset: 1740
+        length: 286
+        placeholder_text: |2-
               # TODO rewrite using Stream
               total = 0
               for sunshine_v in sunshine_history:

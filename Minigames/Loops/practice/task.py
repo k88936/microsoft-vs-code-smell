@@ -25,7 +25,6 @@ class Damage:
 
 
 def sunshine_to_peanut(sunshine: SunShine) -> Peanut | None:
-    assert isinstance(sunshine, SunShine)
     if sunshine.num >= 100:
         return Peanut()
     else:
@@ -33,12 +32,10 @@ def sunshine_to_peanut(sunshine: SunShine) -> Peanut | None:
 
 
 def peanut_to_fireball(peanut: Peanut) -> Fireball:
-    assert isinstance(peanut, Peanut)
     return Fireball()
 
 
 def fireball_to_damage(fireball: Fireball) -> Damage:
-    assert isinstance(fireball, Fireball)
     return Damage(16)
 
 
