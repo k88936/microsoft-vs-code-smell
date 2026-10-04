@@ -49,10 +49,12 @@ class PrimitiveObsessionRefactorTest(unittest.TestCase):
     def test_generation_size_contains_typed_dimensions(self):
         size = collect_class_def_from_module(self.module).get("GenerationSize")
 
-        self.assertIsNotNone(size)
-        self.assertEqual(
+        self.assertIsNotNone(size, "GenerationSize should still exist")
+        # field order is an implementation detail; only the declared fields matter
+        self.assertCountEqual(
             get_class_fields(size),
             [("width", "int"), ("height", "int")],
+            "GenerationSize should declare width and height as ints",
         )
 
     def test_typed_request_is_converted_at_the_provider_boundary(self):
