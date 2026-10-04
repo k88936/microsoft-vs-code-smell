@@ -11,7 +11,8 @@ files:
               pass
       - offset: 165
         length: 42
-        placeholder_text: "(user_name: str, home_lawn_security: bool, roll_some_heads: bool, sunny_days: bool, achievement_score: float)"
+        placeholder_text: "(user_name: str, home_lawn_security: bool, roll_some_heads:\
+      \ bool, sunny_days: bool, achievement_score: float)"
       - offset: 217
         length: 291
         placeholder_text: |2-
@@ -23,7 +24,8 @@ files:
                     f"score: {achievement_score}\n")
       - offset: 539
         length: 42
-        placeholder_text: "(user_name: str, home_lawn_security: bool, roll_some_heads: bool, sunny_days: bool)"
+        placeholder_text: "(user_name: str, home_lawn_security: bool, roll_some_heads:\
+      \ bool, sunny_days: bool)"
       - offset: 591
         length: 122
         placeholder_text: |2-
@@ -32,7 +34,8 @@ files:
               print(f"New achievement unlocked for {user_name}! Total score: {score}")
       - offset: 740
         length: 26
-        placeholder_text: "(home_lawn_security: bool, roll_some_heads: bool, sunny_days: bool)"
+        placeholder_text: "(home_lawn_security: bool, roll_some_heads: bool, sunny_days:\
+      \ bool)"
       - offset: 775
         length: 193
         placeholder_text: |2-
