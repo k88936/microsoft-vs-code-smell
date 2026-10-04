@@ -20,12 +20,16 @@ def _get_func_params(func: ast.FunctionDef) -> list[str]:
     return [arg.arg for arg in func.args.args]
 
 
-def _get_func_param_annotations(func: ast.FunctionDef) -> list[tuple[str, str | None]]:
-    annotations: list[tuple[str, str | None]] = []
+def _get_param_annotation(arg: ast.arg) -> str | None:
+    return arg.annotation.id if isinstance(arg.annotation, ast.Name) else None
+
+
+def _find_param_by_annotation(func: ast.FunctionDef, annotation: str) -> ast.arg | None:
+    """The parameter carrying `annotation`, whatever the student named it."""
     for arg in func.args.args:
-        ann_name = arg.annotation.id if isinstance(arg.annotation, ast.Name) else None
-        annotations.append((arg.arg, ann_name))
-    return annotations
+        if _get_param_annotation(arg) == annotation:
+            return arg
+    return None
 
 
 class LongParameterListRefactorTest(unittest.TestCase):
@@ -58,15 +62,15 @@ class LongParameterListRefactorTest(unittest.TestCase):
                          "achievement_score should be removed and replaced with a query")
         self.assertNotIn("score", params,
                          "score should be removed and replaced with a query")
+        self.assertIsNotNone(
+            _find_param_by_annotation(func, "Achievement"),
+            "print_achievement should take a parameter annotated with Achievement")
         self.assertEqual(len(params), 2,
                          "print_achievement should take a user name and an Achievement")
-        annotations = dict(_get_func_param_annotations(func))
-        self.assertIn("Achievement", annotations.values(),
-                      "print_achievement should take an Achievement parameter")
 
     def test_print_achievement_calls_evaluate_achievement(self):
         func = collect_func_def_from_module(self.module).get("print_achievement")
-        self.assertIsNotNone(func)
+        self.assertIsNotNone(func, "print_achievement should still exist")
         calls = collect_func_calls_from_func_def(func)
         self.assertIn("evaluate_achievement", calls,
                       "print_achievement should call evaluate_achievement (replace score param with query)")
@@ -78,17 +82,17 @@ class LongParameterListRefactorTest(unittest.TestCase):
         for flag in FLAG_PARAMS:
             self.assertNotIn(flag, params,
                              f"{flag} should be grouped into the Achievement parameter")
+        self.assertIsNotNone(
+            _find_param_by_annotation(func, "Achievement"),
+            "announce_new_achievement should take a parameter annotated with Achievement")
         self.assertEqual(len(params), 2,
                          "announce_new_achievement should take a user name and an Achievement")
-        annotations = dict(_get_func_param_annotations(func))
-        self.assertIn("Achievement", annotations.values(),
-                      "announce_new_achievement should take an Achievement parameter")
 
     def test_evaluate_achievement_takes_single_parameter(self):
         func = collect_func_def_from_module(self.module).get("evaluate_achievement")
         self.assertIsNotNone(func, "evaluate_achievement should still exist")
-        annotations = _get_func_param_annotations(func)
-        self.assertEqual(len(annotations), 1,
+        self.assertEqual(len(func.args.args), 1,
                          "evaluate_achievement should take a single Achievement parameter")
-        self.assertIn("Achievement", dict(annotations).values(),
-                      "evaluate_achievement should take an Achievement parameter")
+        self.assertIsNotNone(
+            _find_param_by_annotation(func, "Achievement"),
+            "evaluate_achievement should take a parameter annotated with Achievement")

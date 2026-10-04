@@ -7,37 +7,36 @@ files:
       - offset: 66
         length: 75
         placeholder_text: |2-
-              # TODO
+              # TODO declare the three achievement flags as fields
               pass
-      - offset: 144
-        length: 364
-        placeholder_text: |-
-          # TODO
-          def print_achievement(user_name: str,
-                                home_lawn_security: bool,
-                                roll_some_heads: bool,
-                                sunny_days: bool,
-                                achievement_score: float) -> None:
+      - offset: 165
+        length: 42
+        placeholder_text: "(user_name: str, home_lawn_security: bool, roll_some_heads: bool, sunny_days: bool, achievement_score: float)"
+      - offset: 217
+        length: 291
+        placeholder_text: |2-
+              # TODO group the flags into one Achievement and replace the score with a query
               print(f"{user_name}\n"
                     f"home_lawn_security: {home_lawn_security}, \n"
                     f"roll_some_heads: {roll_some_heads}, \n"
                     f"sunny_days: {sunny_days}, \n"
                     f"score: {achievement_score}\n")
-      - offset: 511
-        length: 202
-        placeholder_text: |-
-          # TODO
-          def announce_new_achievement(user_name: str,
-                                       home_lawn_security: bool,
-                                       roll_some_heads: bool,
-                                       sunny_days: bool) -> None:
+      - offset: 539
+        length: 42
+        placeholder_text: "(user_name: str, home_lawn_security: bool, roll_some_heads: bool, sunny_days: bool)"
+      - offset: 591
+        length: 122
+        placeholder_text: |2-
+              # TODO pass the flags as a single Achievement instead
               score = evaluate_achievement(home_lawn_security, roll_some_heads, sunny_days)
               print(f"New achievement unlocked for {user_name}! Total score: {score}")
-      - offset: 716
-        length: 252
-        placeholder_text: |-
-          # TODO
-          def evaluate_achievement(home_lawn_security: bool, roll_some_heads: bool, sunny_days: bool) -> int:
+      - offset: 740
+        length: 26
+        placeholder_text: "(home_lawn_security: bool, roll_some_heads: bool, sunny_days: bool)"
+      - offset: 775
+        length: 193
+        placeholder_text: |2-
+              # TODO read the three flags from a single Achievement parameter
               score = 0
               if home_lawn_security:
                   score += 1
@@ -49,7 +48,7 @@ files:
       - offset: 1108
         length: 283
         placeholder_text: |2-
-              # TODO
+              # TODO build one Achievement from the flags and hand it to both helpers
               score = evaluate_achievement(home_lawn_security, roll_some_heads, sunny_days)
               print_achievement(user_name, home_lawn_security, roll_some_heads, sunny_days, score)
               announce_new_achievement(user_name, home_lawn_security, roll_some_heads, sunny_days)
