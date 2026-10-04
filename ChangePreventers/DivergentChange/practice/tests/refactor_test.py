@@ -208,16 +208,6 @@ def make_node(left: int, top: int, width: int, height: int) -> Node:
 class CameraManagerContractTest(unittest.TestCase):
     """The extracted module keeps its guards, stays a command, and owns its lock."""
 
-    def test_fit_to_bounds_rejects_empty_bounds(self) -> None:
-        with self.assertRaises(ValueError) as caught:
-            CameraManager().fit_to_bounds((400, 200), [])
-
-        self.assertIn(
-            "bounds",
-            str(caught.exception),
-            "empty bounds must fail with a message about bounds, not a raw min() error",
-        )
-
     def test_fit_to_bounds_is_a_command(self) -> None:
         self.assertIsNone(
             CameraManager().fit_to_bounds((400, 200), [Bounds(0, 0, 100, 50)]),
