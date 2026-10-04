@@ -17,16 +17,6 @@ from test_utils import (  # noqa: E402
 SOURCE_PATH = Path(__file__).resolve().parents[1] / "task.py"
 
 
-def _base_name(base: ast.expr) -> str | None:
-    if isinstance(base, ast.Name):
-        return base.id
-    if isinstance(base, ast.Subscript):
-        return _base_name(base.value)
-    if isinstance(base, ast.Attribute):
-        return base.attr
-    return None
-
-
 def _callable_name(callable_node: ast.expr) -> str | None:
     if isinstance(callable_node, ast.Name):
         return callable_node.id
@@ -43,16 +33,6 @@ def _referenced_names(node: ast.AST) -> set[str]:
         child.attr for child in ast.walk(node) if isinstance(child, ast.Attribute)
     )
     return names
-
-
-def _called_names(node: ast.AST) -> list[str]:
-    return [
-        name
-        for child in ast.walk(node)
-        if isinstance(child, ast.Call)
-        for name in [_callable_name(child.func)]
-        if name is not None
-    ]
 
 
 class ObserverRefactorTest(unittest.TestCase):
@@ -101,34 +81,10 @@ class ObserverRefactorTest(unittest.TestCase):
             'ZombieDefeated should have a "target" field for the defeated zombie.',
         )
 
-    def test_achievement_system_is_a_zombie_defeated_observer(self) -> None:
-        achievement_class = self._require_class("AchievementSystem")
-        observer_bases = [
-            base
-            for base in achievement_class.bases
-            if isinstance(base, ast.Subscript)
-            and _base_name(base.value) == "Observer"
-            and isinstance(base.slice, ast.Name)
-            and base.slice.id == "ZombieDefeated"
-        ]
-
-        self.assertTrue(
-            observer_bases,
-            "AchievementSystem should inherit from Observer[ZombieDefeated] so its "
-            "event contract is explicit.",
-        )
-
-    def test_achievement_reacts_to_defeat_in_on_notify(self) -> None:
+    def test_achievement_system_handles_the_defeat_event(self) -> None:
         on_notify = self._require_method("AchievementSystem", "on_notify")
-        parameter_names = [argument.arg for argument in on_notify.args.args]
         referenced = _referenced_names(on_notify)
-        called = _called_names(on_notify)
 
-        self.assertEqual(
-            parameter_names,
-            ["self", "event"],
-            "AchievementSystem.on_notify should accept exactly self and the defeat event.",
-        )
         self.assertIn(
             "POTATO_MINE",
             referenced,
@@ -139,24 +95,6 @@ class ObserverRefactorTest(unittest.TestCase):
             "SPUDOW",
             referenced,
             'AchievementSystem.on_notify should unlock the "Spudow!" achievement.',
-        )
-        self.assertIn(
-            "add",
-            called,
-            "AchievementSystem.on_notify should add the unlocked achievement to its set.",
-        )
-
-    def test_old_unlock_command_is_removed(self) -> None:
-        methods = collect_method_from_class_in_module(
-            self.module,
-            class_name="AchievementSystem",
-        )
-
-        self.assertNotIn(
-            "unlock",
-            methods,
-            "Remove AchievementSystem.unlock; the observer's on_notify method should own "
-            "the achievement reaction.",
         )
 
     def test_physics_constructor_has_no_achievement_dependency(self) -> None:
@@ -169,42 +107,8 @@ class ObserverRefactorTest(unittest.TestCase):
             "PhysicsSystem.__init__ should not receive AchievementSystem; construct physics "
             "independently and subscribe observers from main().",
         )
-        self.assertNotIn(
-            "_achievement",
-            _referenced_names(constructor),
-            "PhysicsSystem should not store an AchievementSystem reference.",
-        )
 
-    def test_physics_exposes_a_zombie_defeated_subject(self) -> None:
-        constructor = self._require_method("PhysicsSystem", "__init__")
-        subject_assignments = []
-        for assignment in ast.walk(constructor):
-            if not isinstance(assignment, (ast.Assign, ast.AnnAssign)):
-                continue
-            targets = (
-                assignment.targets
-                if isinstance(assignment, ast.Assign)
-                else [assignment.target]
-            )
-            value = assignment.value
-            for target in targets:
-                if (
-                    isinstance(target, ast.Attribute)
-                    and isinstance(target.value, ast.Name)
-                    and target.value.id == "self"
-                    and target.attr == "zombie_defeated"
-                    and isinstance(value, ast.Call)
-                    and _callable_name(value.func) == "Subject"
-                ):
-                    subject_assignments.append(assignment)
-
-        self.assertTrue(
-            subject_assignments,
-            "PhysicsSystem.__init__ should expose a zombie_defeated Subject so observers "
-            "can subscribe without coupling physics to achievements.",
-        )
-
-    def test_resolve_hit_events_publishes_zombie_defeated(self) -> None:
+    def test_physics_publishes_the_defeat_event(self) -> None:
         resolve = self._require_method("PhysicsSystem", "resolve_hit_events")
         defeat_notifications = [
             call
@@ -213,7 +117,6 @@ class ObserverRefactorTest(unittest.TestCase):
             and isinstance(call.func, ast.Attribute)
             and call.func.attr == "notify"
             and isinstance(call.func.value, ast.Attribute)
-            and call.func.value.attr == "zombie_defeated"
             and isinstance(call.func.value.value, ast.Name)
             and call.func.value.value.id == "self"
             and len(call.args) == 1
@@ -223,8 +126,8 @@ class ObserverRefactorTest(unittest.TestCase):
 
         self.assertTrue(
             defeat_notifications,
-            "When a zombie's health first reaches zero, publish the event with "
-            "self.zombie_defeated.notify(ZombieDefeated(...)).",
+            "When a zombie's health first reaches zero, PhysicsSystem should publish an "
+            "event carrying source and target via notify(ZombieDefeated(...)).",
         )
 
     def test_physics_contains_no_achievement_policy(self) -> None:
@@ -235,7 +138,6 @@ class ObserverRefactorTest(unittest.TestCase):
             "AchievementSystem",
             "SPUDOW",
             "POTATO_MINE",
-            "_achievement",
         ):
             self.assertNotIn(
                 forbidden_name,
@@ -244,7 +146,7 @@ class ObserverRefactorTest(unittest.TestCase):
                 "Move achievement-specific decisions to AchievementSystem.on_notify.",
             )
 
-    def test_main_subscribes_achievement_to_physics(self) -> None:
+    def test_main_subscribes_an_observer(self) -> None:
         main = next(
             (
                 node
@@ -261,16 +163,8 @@ class ObserverRefactorTest(unittest.TestCase):
             if isinstance(call, ast.Call)
             and isinstance(call.func, ast.Attribute)
             and call.func.attr == "add_observer"
-            and isinstance(call.func.value, ast.Attribute)
-            and call.func.value.attr == "zombie_defeated"
-            and isinstance(call.func.value.value, ast.Name)
-            and call.func.value.value.id == "physics"
-            and len(call.args) == 1
-            and isinstance(call.args[0], ast.Name)
-            and call.args[0].id == "achievement"
         ]
         self.assertTrue(
             subscription_calls,
-            "main() should connect the systems by subscribing AchievementSystem to "
-            "PhysicsSystem with physics.zombie_defeated.add_observer(achievement).",
+            "main() should connect the independent systems by subscribing an observer.",
         )

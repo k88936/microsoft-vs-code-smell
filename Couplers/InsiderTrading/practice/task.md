@@ -50,4 +50,4 @@ game_system.update()
 # Task
 
 refactor the PhysicsSystem and the AchievementSystem using the Observer pattern.
-since we don't care the detail impl of Subject + Observer, a `observer.py` is already provided
+since we don't care about the implementation details of Subject + Observer, an `observer.py` is already provided

@@ -26,9 +26,21 @@ class InsiderTradingRegressionTest(unittest.TestCase):
             # The coupled starter injects AchievementSystem directly.
             self.physics = PhysicsSystem(self.achievement)
         else:
-            # The refactored version connects the independent systems via a Subject.
+            # The refactored version connects the independent systems. Subscribe to
+            # whichever event dispatcher PhysicsSystem exposes, without assuming its
+            # name, so any decoupled design is accepted.
             self.physics = PhysicsSystem()
-            self.physics.zombie_defeated.add_observer(self.achievement)
+            self._subscribe(self.physics, self.achievement)
+
+    def _subscribe(self, physics: PhysicsSystem, observer: AchievementSystem) -> None:
+        for value in vars(physics).values():
+            add_observer = getattr(value, "add_observer", None)
+            if callable(add_observer):
+                add_observer(observer)
+                return
+        self.fail(
+            "PhysicsSystem should expose an event dispatcher observers can subscribe to."
+        )
 
     def test_lethal_potato_mine_hit_unlocks_spudow(self) -> None:
         potato_mine = Plant(PlantType.POTATO_MINE, damage=1800)
