@@ -4,77 +4,69 @@ files:
   - name: task.py
     visible: true
     placeholders:
-      - offset: 494
-        length: 92
-        placeholder_text: |-
-          class Resizable(ABC):
-              # TODO
-              pass
-      - offset: 589
-        length: 92
-        placeholder_text: |-
-          class Scalable(ABC):
-              # TODO
-              pass
-      - offset: 684
-        length: 120
-        placeholder_text: |-
-          class Choppable(ABC):
-              # TODO
-              pass
-      - offset: 901
-        length: 51
+      - offset: 516
+        length: 72
         placeholder_text: |2+
-              def move(self, new_pos: Vec2):
+              # TODO add the resize abstract method to this interface
+              pass
+
+      - offset: 610
+        length: 73
+        placeholder_text: |2+
+              # TODO add the scale abstract method to this interface
+              pass
+
+      - offset: 706
+        length: 100
+        placeholder_text: |2+
+              # TODO add the chop abstract method to this interface
+              pass
+
+      - offset: 936
+        length: 14
+        placeholder_text: |2+
+                  # TODO extract resize and chop into their own interfaces
                   pass
-        
+
               @abstractmethod
               def resize(self, new_size: Vec2):
                   pass
-        
+
               @abstractmethod
               def chop(self, view_left_top: Vec2, view_right_bottom: Vec2):
                   pass
 
-
-
-      - offset: 952
-        length: 36
-        placeholder_text: |-
-          # TODO
-          class Rectangle(Element):
+      - offset: 967
+        length: 20
+        placeholder_text: "(Element)"
+      - offset: 1401
+        length: 30
+        placeholder_text: "(Element)"
       - offset: 1357
-        length: 33
+        length: 30
         placeholder_text: |2+
+                  # TODO Rectangle must not advertise chopping; delete the fake override below
                   self.size = new_size
-        
+
               @override
               def chop(self, view_left_top: Vec2, view_right_bottom: Vec2):
                   # TODO: Rectangle does not support chopping
                   pass
 
-
-
-
-      - offset: 1390
-        length: 42
-        placeholder_text: |-
-          # TODO
-          class Image(Element):
-      - offset: 1558
-        length: 117
-        placeholder_text: |2-
-              def move(self, new_pos: Vec2):
+      - offset: 1593
+        length: 28
+        placeholder_text: |2+
+                  # TODO Image must keep its aspect ratio; delete the fake override below
                   self.pos = new_pos
-        
+
               @override
               def resize(self, new_size: Vec2):
                   # TODO: Image does not support free resizing
                   pass
-        
-        
-              @override
-              def scale(self, new_scale: float):
+
   - name: tests/refactor_test.py
+    visible: false
+    propagatable: false
+  - name: tests/regression_test.py
     visible: false
     propagatable: false
