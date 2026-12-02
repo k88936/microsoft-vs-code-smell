@@ -4,22 +4,26 @@ files:
   - name: task.py
     visible: true
     placeholders:
-      - offset: 345
+      - offset: 481
         length: 74
         placeholder_text: |2-
                   # TODO return True when the draft holds no text and no references
                   pass
-      - offset: 474
+      - offset: 610
         length: 30
         placeholder_text: |2-
                   # TODO expose the references as an Iterable instead of the inner list
                   pass
-      - offset: 702
-        length: 16
-        placeholder_text: draft.text.value.strip() == "" and not draft.references
-      - offset: 803
-        length: 22
-        placeholder_text: draft.references
+      - offset: 996
+        length: 24
+        placeholder_text: |2-
+              # TODO check the draft without reaching into its fields
+              if draft.text.value.strip() == "" and not draft.references:
+      - offset: 1071
+        length: 44
+        placeholder_text: |2-
+              # TODO iterate the draft references through its own API
+              for reference in draft.references:
   - name: tests/refactor_test.py
     visible: false
     propagatable: false
