@@ -134,7 +134,7 @@ class UIEditor:
         # do something to the state
         self.camera_manager.factor_zoom(factor)
 
-    def fit_to_window(self, window_size: Tuple[int, int]) -> None:
+    def fit_to_window(self, window_size: Tuple[float, float]) -> None:
         # the trees are editor state, so the read stays under the editor lock
         with self.mutex:
             if not self.ui_trees:
