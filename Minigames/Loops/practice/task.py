@@ -79,7 +79,7 @@ class Stream:
         return self._iter
 
 
-def compute_damage_from_sunshine(sunshine_history: List[float]) -> float:
+def compute_damage_from_sunshine(sunshine_history: List[float]) -> int:
     return (Stream(sunshine_history)
             .map(lambda x: SunShine(x))
             .map(sunshine_to_peanut)

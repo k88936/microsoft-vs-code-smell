@@ -7,7 +7,7 @@ files:
       - offset: 1418
         length: 37
         placeholder_text: "# TODO impl the filter operation with built-in filter"
-      - offset: 1740
+      - offset: 1738
         length: 286
         placeholder_text: |2-
               # TODO rewrite using Stream

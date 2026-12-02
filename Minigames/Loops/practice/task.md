@@ -59,7 +59,7 @@ and use it to rewrite the sunshine-to-damage calculation.
 * implement the `filter` for Stream. You should use the built-in filter function. You can refer to the implementation of `map`.
 * rewrite the sunshine-to-damage calculation using Stream.
     ```python
-    # example: compute the sum of (multiply 10 foreach( even numbers from 1 to 5))
+    # example: compute the sum of (each even number in 1..5, multiplied by 10)
     stream = (Stream([1, 2, 3, 4, 5])
               .filter(lambda x: x % 2 == 0)
               .map(lambda x: x * 10))
