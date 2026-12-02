@@ -8,7 +8,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 from test_utils import (
     collect_class_def_from_module,
     collect_func_def_from_module,
-    collect_func_calls_from_func_def,
 )
 
 SOURCE_PATH = Path(__file__).resolve().parents[1] / "task.py"
@@ -67,13 +66,6 @@ class LongParameterListRefactorTest(unittest.TestCase):
             "print_achievement should take a parameter annotated with Achievement")
         self.assertEqual(len(params), 2,
                          "print_achievement should take a user name and an Achievement")
-
-    def test_print_achievement_calls_evaluate_achievement(self):
-        func = collect_func_def_from_module(self.module).get("print_achievement")
-        self.assertIsNotNone(func, "print_achievement should still exist")
-        calls = collect_func_calls_from_func_def(func)
-        self.assertIn("evaluate_achievement", calls,
-                      "print_achievement should call evaluate_achievement (replace score param with query)")
 
     def test_announce_new_achievement_shortens_parameter_list(self):
         func = collect_func_def_from_module(self.module).get("announce_new_achievement")

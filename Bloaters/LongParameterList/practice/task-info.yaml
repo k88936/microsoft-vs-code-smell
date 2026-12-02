@@ -12,7 +12,7 @@ files:
       - offset: 165
         length: 42
         placeholder_text: "(user_name: str, home_lawn_security: bool, roll_some_heads:\
-      \ bool, sunny_days: bool, achievement_score: float)"
+      \ bool, sunny_days: bool, achievement_score: int)"
       - offset: 217
         length: 291
         placeholder_text: |2-

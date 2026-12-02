@@ -14,6 +14,9 @@ roll_some_heads: False,
 sunny_days: True,
 score: 5
 ```
+
+Keep the exact printed formatting, including the trailing space after each comma.
+
 # Task
 
 Imagine we have more functions about achievement or items in achievement.
@@ -21,4 +24,4 @@ Imagine we have more functions about achievement or items in achievement.
 To make the future modification easier, we do refactor first:
 
 * use class Achievement to gather some params. (similar to Data Clumps)
-* noticed that the score is calculated from other params, so it should be replaced with a query.
+* note that the score is calculated from the other params, so it should be replaced with a query.
