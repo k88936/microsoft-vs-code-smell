@@ -20,6 +20,7 @@ Hard requirements:
 * Implement `GenerationTool.describe` from the tool's `name` and `desc` fields.
 * Each tool name must live in exactly **one** place: the `name` field of its class.
   The exact string constants `"image-gen"`, `"edit-image"` and `"video-gen"` may appear only once
-  each in the module.
+  each in the module. This also applies to error messages: use `f"{self.name} expects ..."`,
+  never the literal tool name.
 * `get_system_prompt` and `on_tool_call` must not special-case any tool name; they should only go
   through the `GenerationTool` interface (`describe`, `validate_arg`, `execute`).

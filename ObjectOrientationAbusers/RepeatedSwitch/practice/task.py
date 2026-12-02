@@ -21,7 +21,7 @@ class Env:
 
     def charge(self, credits: float) -> None:
         if credits > self.credits:
-            raise Exception(f"not enough credits: need {credits}, have {self.credits}")
+            raise ValueError(f"not enough credits: need {credits}, have {self.credits}")
         self.credits -= credits
 
 
@@ -54,7 +54,7 @@ class GenerationTool(ABC):
 
 class ImageGenTool(GenerationTool):
     name = "image-gen"
-    desc = "Generate a image. args: [{description}]"
+    desc = "Generate an image. args: [{description}]"
 
     @override
     def validate_arg(self, args: list[Any]) -> None:

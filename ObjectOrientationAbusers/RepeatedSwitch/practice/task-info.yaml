@@ -10,45 +10,45 @@ files:
   - name: task.py
     visible: true
     placeholders:
-      - offset: 913
+      - offset: 914
         length: 61
         placeholder_text: |2-
                   # TODO describe_tool needed a switch for this line - build it from the fields
                   pass
-      - offset: 1337
+      - offset: 1339
         length: 362
         placeholder_text: |2-
                   # TODO accept exactly [description]: a non-empty string of at most MAX_DESC_LEN
                   pass
-      - offset: 1774
+      - offset: 1776
         length: 106
         placeholder_text: |2-
                   # TODO charge IMAGE_PRICE, then return the image Asset carrying IMAGE_B64
                   pass
-      - offset: 2099
+      - offset: 2101
         length: 517
         placeholder_text: |2-
                   # TODO accept exactly [src_id, description]: both non-empty,
                   # TODO description at most MAX_DESC_LEN
                   pass
-      - offset: 2691
+      - offset: 2693
         length: 110
         placeholder_text: |2-
                   # TODO charge EDIT_PRICE, then return the image Asset carrying EDIT_IMAGE_B64
                   pass
-      - offset: 3004
+      - offset: 3006
         length: 745
         placeholder_text: |2-
                   # TODO accept [description, duration_seconds]: description non-empty and at
                   # TODO most MAX_DESC_LEN, duration a positive number of at most VIDEO_MAX_DURATION
                   pass
-      - offset: 3824
+      - offset: 3826
         length: 137
         placeholder_text: |2-
                   # TODO charge duration_seconds * VIDEO_PRICE_PER_SECOND,
                   # TODO then return the video Asset carrying VIDEO_B64
                   pass
-      - offset: 3964
+      - offset: 3966
         length: 194
         placeholder_text: |-
           # TODO the behaviour still lives in the module-level switch below: move each
@@ -63,7 +63,7 @@ files:
           
           def describe_tool(tool_name: str) -> str:
               if tool_name == "image-gen":
-                  desc = "Generate a image. args: [{description}]"
+                  desc = "Generate an image. args: [{description}]"
               elif tool_name == "edit-image":
                   desc = "Edit src image, and generate a new image. args: [{src_id}, {description}]"
               elif tool_name == "video-gen":
@@ -75,6 +75,7 @@ files:
           
           
           def validate_arg(tool_name: str, args: list[Any]) -> None:
+              # TODO when a branch moves into a tool class, use self.name in its error message
               if tool_name == "image-gen":
                   if len(args) != 1:
                       raise ValueError("image-gen expects 1 arg: [description]")
@@ -125,12 +126,12 @@ files:
                   return Asset(b64_json=VIDEO_B64, media_type=Asset.MediaType.Video)
               else:
                   raise ValueError(f"unknown tool: {tool_name}")
-      - offset: 4193
+      - offset: 4195
         length: 73
         placeholder_text: |2-
               # TODO the descriptions still come from the switch: ask each tool instead
               tool_prompts = "\n".join(describe_tool(name) for name in available_tools)
-      - offset: 4421
+      - offset: 4423
         length: 337
         placeholder_text: |2-
               # TODO this still calls the module-level switch: look the tool up and let it work
