@@ -18,7 +18,7 @@ FORBIDDEN_TRANSLATIONS = ("宿舍", "游泳")
 
 I18N_KEYS_IN_FUNC = {
     "get_dorm_info": ("DORM_SCORE", "DORM_STARS"),
-    "get_sports_info": ("PASSED", "FAILED", "SWIM_RESULT", "SPORTS_SCORE"),
+    "get_sports_info": ("PASSED", "NOT_PASSED", "SWIM_RESULT", "SPORTS_SCORE"),
 }
 
 

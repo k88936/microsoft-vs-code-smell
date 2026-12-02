@@ -8,7 +8,7 @@ class _I18nEntry:
 class I18nKey(Enum):
     GREETING = _I18nEntry(zh="你好，{name}！", en="Hello, {name}!")
     PASSED = _I18nEntry(zh="已通过",en="passed")
-    FAILED = _I18nEntry(zh="未通过",en="failed")
+    NOT_PASSED = _I18nEntry(zh="未通过",en="not passed")
     DORM_SCORE = _I18nEntry(zh="{name}, 你的宿舍评分为: {score}", en="{name}, your dorm score is: {score}")
     DORM_STARS = _I18nEntry(zh="你的宿舍是{stars}星好宿舍", en="your dorm is {stars} stars")
     SWIM_RESULT = _I18nEntry(zh="{name}, 你的游泳测试{result}", en="{name}, your swimming test is {result}")

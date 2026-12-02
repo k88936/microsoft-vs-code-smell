@@ -1,7 +1,7 @@
 from argparse import ArgumentParser
 from dataclasses import dataclass
 
-from ChangePreventers.ShotgunSurgery.practice.i18n import (
+from i18n import (
     I18nKey,
     I18nLanguage,
     set_language,
@@ -34,7 +34,7 @@ def get_dorm_info(profile: Profile) -> str:
 
 def get_sports_info(profile: Profile) -> str:
     info = mock_sports_info
-    swim_result = t(I18nKey.PASSED if info['swim_passed'] else I18nKey.FAILED)
+    swim_result = t(I18nKey.PASSED if info['swim_passed'] else I18nKey.NOT_PASSED)
     swim_line = t(I18nKey.SWIM_RESULT, name=profile.name, result=swim_result)
     score_line = t(I18nKey.SPORTS_SCORE, score=info['reservation_score'])
     return f"{swim_line}\n {score_line}"

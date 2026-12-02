@@ -7,6 +7,10 @@ REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+PRACTICE_DIR = Path(__file__).resolve().parents[1]
+if str(PRACTICE_DIR) not in sys.path:
+    sys.path.insert(0, str(PRACTICE_DIR))
+
 from ChangePreventers.ShotgunSurgery.practice.thu_info_cli import main  # noqa: E402
 from test_utils import call_and_capture_stdout  # noqa: E402
 
