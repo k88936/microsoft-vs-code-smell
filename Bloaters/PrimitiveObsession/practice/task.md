@@ -6,7 +6,8 @@ This is adapted from my real experience.
 Assume we have the need to post process the raw image from providers.
 There are some problems:
 * the provider's doc uses 2 different formats for the size param for different models:
-    `{width}x{height}` for gpt `{width}` for nano banana 2 (square only)
+    * `{width}x{height}` for GPT models
+    * `{width}` for nano banana 2 (square only)
 * the whole module is vibed, not providing a strong typing for such string-typed fields.
 
 But you don't know and are required to implement the post-processing. It needs to know the width and height of the image.
