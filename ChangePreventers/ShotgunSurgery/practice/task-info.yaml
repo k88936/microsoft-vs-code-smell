@@ -25,7 +25,7 @@ files:
               else f"{profile.name}, your swimming test is {swim_pass_str_en}\n your sports reservation score is: {info['reservation_score']}"
               )
       - offset: 1499
-        length: 75
+        length: 41
         placeholder_text: |2-
               # TODO
               global lang
