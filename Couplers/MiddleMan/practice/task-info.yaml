@@ -3,7 +3,7 @@ custom_name: remove middle man
 files:
   - name: tests/refactor_test.py
     visible: false
-  - name: src/task.py
+  - name: task.py
     visible: true
     placeholders:
       - offset: 0
