@@ -7,12 +7,12 @@
 
 In this task you need to centralize the translation logic.
 
-This is a too simple thu info cli version!
+This is a very simple THU info CLI version.
 
 let us start from its [test cases](tests/regression_test.py) and we can see:
 
 * it sets a global var: lang
-* it call some functions to generate some data and prints them:
+* it calls some functions to generate some data and prints them:
 
 ```text
 王小明, 你的宿舍评分为: 100
@@ -35,5 +35,5 @@ Think about this: our *Crazy Dave* wants to support another 3 languages and add 
 
 * before adding those features, let us do a refactor first: to centralize translation logic.
 * but what is the expected effect? We can learn api design from those library we have used,
-(even in other languages! or framework) look [copied i18n js alike api](i18n.py)
+(even in other languages! or framework) study the [i18n API port](i18n.py)
 * then implement those four features following the same i18n design.

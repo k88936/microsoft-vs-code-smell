@@ -16,8 +16,8 @@ class I18nKey(Enum):
 
 
 class I18nLanguage(Enum):
-    ZH = "zh-CN"
-    EN = "en-US"
+    ZH = "zh"
+    EN = "en"
 
 _current_lang: I18nLanguage = I18nLanguage.ZH
 

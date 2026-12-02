@@ -52,7 +52,7 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    set_language(I18nLanguage.ZH if args.lang == "zh" else I18nLanguage.EN)
+    set_language(I18nLanguage(args.lang))
 
     profile = Profile(id=args.id, name=args.name)
     match args.command:
