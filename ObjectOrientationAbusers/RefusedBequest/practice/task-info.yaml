@@ -22,24 +22,10 @@ files:
               # TODO add the chop abstract method to this interface
               pass
 
-      - offset: 936
-        length: 14
-        placeholder_text: |2+
-                  # TODO extract resize and chop into their own interfaces
-                  pass
-        
-              @abstractmethod
-              def resize(self, new_size: Vec2):
-                  pass
-        
-              @abstractmethod
-              def chop(self, view_left_top: Vec2, view_right_bottom: Vec2):
-                  pass
-
       - offset: 967
         length: 20
         placeholder_text: (Element)
-      - offset: 1357
+      - offset: 1474
         length: 30
         placeholder_text: |2+
                   # TODO Rectangle must not advertise chopping; delete the fake override below
@@ -50,10 +36,10 @@ files:
                   # TODO: Rectangle does not support chopping
                   pass
 
-      - offset: 1401
+      - offset: 1518
         length: 30
         placeholder_text: (Element)
-      - offset: 1593
+      - offset: 1922
         length: 28
         placeholder_text: |2+
                   # TODO Image must keep its aspect ratio; delete the fake override below
@@ -64,6 +50,30 @@ files:
                   # TODO: Image does not support free resizing
                   pass
 
+      - offset: 807
+        length: 142
+        placeholder_text: |2-
+          # TODO Element still owns resize, scale and chop; extract each feature into its own interface
+          class Element(ABC):
+              @abstractmethod
+              def draw(self):
+                  pass
+
+              @abstractmethod
+              def move(self, new_pos: Vec2):
+                  pass
+
+              @abstractmethod
+              def resize(self, new_size: Vec2):
+                  pass
+
+              @abstractmethod
+              def scale(self, new_scale: float):
+                  pass
+
+              @abstractmethod
+              def chop(self, view_left_top: Vec2, view_right_bottom: Vec2):
+                  pass
   - name: tests/refactor_test.py
     visible: false
     propagatable: false

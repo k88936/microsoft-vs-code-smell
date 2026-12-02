@@ -28,6 +28,10 @@ class Element(ABC):
         pass
 
     @abstractmethod
+    def scale(self, new_scale: float):
+        pass
+
+    @abstractmethod
     def chop(self, view_left_top: Vec2, view_right_bottom: Vec2):
         pass
 ```

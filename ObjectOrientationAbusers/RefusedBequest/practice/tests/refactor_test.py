@@ -21,7 +21,7 @@ class RefusedBequestRefactorTest(unittest.TestCase):
         cls.source_text = SOURCE_PATH.read_text(encoding="utf-8")
 
 
-    def test_resizeable_abc_exists(self):
+    def test_resizable_abc_exists(self):
         tree = ast.parse(self.source_text)
         classes = collect_class_def_from_module(tree)
         self.assertIn(

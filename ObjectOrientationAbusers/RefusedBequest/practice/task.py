@@ -54,6 +54,11 @@ class Rectangle(Element, Resizable):
     size: Vec2
     color: int
 
+    def __init__(self) -> None:
+        self.pos = Vec2(0, 0)
+        self.size = Vec2(0, 0)
+        self.color = 0
+
     @override
     def draw(self):
         for (i, j) in product(range(self.size.x), range(self.size.y)):
@@ -78,6 +83,13 @@ class Image(Element, Scalable, Choppable):
 
     view_left_top: Vec2
     view_right_bottom: Vec2
+
+    def __init__(self) -> None:
+        self.pos = Vec2(0, 0)
+        self.scale = 1.0
+        self.data: list[list[int]] = []
+        self.view_left_top = Vec2(0, 0)
+        self.view_right_bottom = Vec2(0, 0)
 
     @override
     def move(self, new_pos: Vec2):
