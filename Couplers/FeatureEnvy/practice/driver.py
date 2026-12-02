@@ -1,4 +1,7 @@
-from car import Car
+try:
+    from .car import Car
+except ImportError:  # run as a plain script
+    from car import Car
 
 
 class Driver:

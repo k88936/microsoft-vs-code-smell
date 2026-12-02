@@ -4,8 +4,7 @@ import unittest
 from pathlib import Path
 
 
-PRACTICE_DIR = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PRACTICE_DIR))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 
 from Couplers.InsiderTrading.practice.task import (  # noqa: E402
     AchievementSystem,

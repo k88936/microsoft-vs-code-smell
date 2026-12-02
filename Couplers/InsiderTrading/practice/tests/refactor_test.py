@@ -4,8 +4,7 @@ import unittest
 from pathlib import Path
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(PROJECT_ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 
 from test_utils import (  # noqa: E402
     collect_class_def_from_module,

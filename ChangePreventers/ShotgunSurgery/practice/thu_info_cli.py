@@ -1,12 +1,20 @@
 from argparse import ArgumentParser
 from dataclasses import dataclass
 
-from i18n import (
-    I18nKey,
-    I18nLanguage,
-    set_language,
-    t,
-)
+try:
+    from .i18n import (
+        I18nKey,
+        I18nLanguage,
+        set_language,
+        t,
+    )
+except ImportError:  # run as a plain script
+    from i18n import (
+        I18nKey,
+        I18nLanguage,
+        set_language,
+        t,
+    )
 
 
 @dataclass(frozen=True)

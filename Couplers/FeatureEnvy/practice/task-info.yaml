@@ -11,7 +11,7 @@ files:
   - name: driver.py
     visible: true
     placeholders:
-      - offset: 103
+      - offset: 182
         length: 382
         placeholder_text: |2
               # TODO move the start/stop logic into Car and rename _start/_stop to start/stop

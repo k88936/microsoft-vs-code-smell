@@ -1,7 +1,10 @@
 from collections import deque
 from dataclasses import dataclass
 from enum import Enum, auto
-from observer import Observer, Subject
+try:
+    from .observer import Observer, Subject
+except ImportError:  # run as a plain script
+    from observer import Observer, Subject
 
 
 class PlantType(Enum):

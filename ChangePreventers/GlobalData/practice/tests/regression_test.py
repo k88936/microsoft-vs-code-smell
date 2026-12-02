@@ -3,9 +3,7 @@ import threading
 import unittest
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 
 from ChangePreventers.GlobalData.practice.task import (  # noqa: E402
     CAMERA_MAX_ZOOM,

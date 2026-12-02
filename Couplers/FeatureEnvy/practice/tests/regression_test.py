@@ -2,11 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 
-PRACTICE_DIR = Path(__file__).resolve().parents[1]
-REPO_ROOT = Path(__file__).resolve().parents[4]
-for path in (PRACTICE_DIR, REPO_ROOT):
-    if str(path) not in sys.path:
-        sys.path.insert(0, str(path))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 
 from Couplers.FeatureEnvy.practice.car import Car  # noqa: E402
 from Couplers.FeatureEnvy.practice.driver import Driver  # noqa: E402

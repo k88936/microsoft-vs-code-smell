@@ -4,21 +4,21 @@ files:
   - name: task.py
     visible: true
     placeholders:
-      - offset: 451
+      - offset: 549
         length: 26
         placeholder_text: ""
-      - offset: 577
+      - offset: 675
         length: 160
         placeholder_text: |2-
               def unlock(self, name: str) -> None:
                   self._unlocked.add(name)
-      - offset: 941
+      - offset: 1039
         length: 6
         placeholder_text: "(self, achievement: AchievementSystem)"
-      - offset: 1017
+      - offset: 1115
         length: 48
         placeholder_text: self._achievement = achievement
-      - offset: 1382
+      - offset: 1480
         length: 194
         placeholder_text: |2-
                       if (was_alive
@@ -26,13 +26,13 @@ files:
                               and event.source.plant_type is PlantType.POTATO_MINE
                       ):
                           self._achievement.unlock(AchievementSystem.SPUDOW)
-      - offset: 1737
+      - offset: 1835
         length: 15
         placeholder_text: PhysicsSystem(achievement)
-      - offset: 1753
+      - offset: 1851
         length: 53
         placeholder_text: ""
-      - offset: 344
+      - offset: 442
         length: 83
         placeholder_text: "# TODO define the event published when a zombie is defeated (or reuse HitEvent)"
   - name: observer.py

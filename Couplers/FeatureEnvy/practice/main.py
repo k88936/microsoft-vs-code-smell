@@ -1,5 +1,9 @@
-from car import Car
-from driver import Driver
+try:
+    from .car import Car
+    from .driver import Driver
+except ImportError:  # run as plain scripts
+    from car import Car
+    from driver import Driver
 
 def main() -> None:
     car = Car(5)
