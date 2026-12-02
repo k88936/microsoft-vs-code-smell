@@ -80,7 +80,7 @@ additional_files:
     is_binary: true
   - name: res/ui-editor.webp
     is_binary: true
-  - name: res/(im)mutable.webp
+  - name: res/mutable.webp
     is_binary: true
   - name: res/rich-text.jpg
     is_binary: true

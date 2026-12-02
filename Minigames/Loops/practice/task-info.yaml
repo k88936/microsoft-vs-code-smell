@@ -24,9 +24,6 @@ files:
   - name: tests/regression_test.py
     visible: false
     propagatable: false
-  - name: __init__.py
-    visible: false
-    propagatable: false
   - name: tests/refactor_test.py
     visible: false
     propagatable: false
