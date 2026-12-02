@@ -26,8 +26,8 @@ files:
                   pass
       - offset: 1132
         length: 32
-        placeholder_text: |-
-          # TODO the camera state is still global, delete these and let CameraManager own it
+        placeholder_text: |2-
+          # TODO replace these globals with one module-level camera_manager = CameraManager()
           camera_pos: Tuple[float, float] = (0.0, 0.0)
           camera_zoom: float = 1.0
           camera_mutex: threading.Lock = threading.Lock()
@@ -47,12 +47,12 @@ files:
                       raise ValueError("zoom factor must be positive")
                   with camera_mutex:
                       camera_zoom = min(CAMERA_MAX_ZOOM, max(CAMERA_MIN_ZOOM, camera_zoom * factor))
-      - offset: 1704
-        length: 25
-        placeholder_text: camera_pos
-      - offset: 1753
-        length: 26
-        placeholder_text: camera_zoom
+      - offset: 1693
+        length: 91
+        placeholder_text: |2-
+              # TODO update these assertions to read through camera_manager
+              assert camera_pos == (20, 40)
+              assert camera_zoom == 3
   - name: tests/regression_test.py
     visible: false
     propagatable: false
