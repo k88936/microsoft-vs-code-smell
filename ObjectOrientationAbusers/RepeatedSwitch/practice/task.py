@@ -33,7 +33,7 @@ class Asset:
         Video = "video"
 
     b64_json: str
-    media_type: Asset.MediaType
+    media_type: "Asset.MediaType"
 
 
 class GenerationTool(ABC):
