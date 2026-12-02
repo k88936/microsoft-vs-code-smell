@@ -26,7 +26,7 @@ files:
                   pass
       - offset: 1132
         length: 32
-        placeholder_text: |2-
+        placeholder_text: |-
           # TODO replace these globals with one module-level camera_manager = CameraManager()
           camera_pos: Tuple[float, float] = (0.0, 0.0)
           camera_zoom: float = 1.0

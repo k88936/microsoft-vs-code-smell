@@ -4,6 +4,10 @@ files:
   - name: task.py
     visible: true
     placeholders:
+      - offset: 442
+        length: 83
+        placeholder_text: "# TODO define the event published when a zombie is defeated\
+      \ (or reuse HitEvent)"
       - offset: 549
         length: 26
         placeholder_text: ""
@@ -32,9 +36,6 @@ files:
       - offset: 1851
         length: 53
         placeholder_text: ""
-      - offset: 442
-        length: 83
-        placeholder_text: "# TODO define the event published when a zombie is defeated (or reuse HitEvent)"
   - name: observer.py
     visible: true
   - name: tests/regression_test.py

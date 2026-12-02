@@ -80,6 +80,8 @@ additional_files:
     is_binary: true
   - name: res/ui-editor.webp
     is_binary: true
+  - name: res/mutable.webp
+    is_binary: true
   - name: res/rich-text.jpg
     is_binary: true
   - name: res/global_data.webp
@@ -87,7 +89,5 @@ additional_files:
   - name: res/dataclass.webp
     is_binary: true
   - name: res/canvas.webp
-    is_binary: true
-  - name: res/mutable.webp
     is_binary: true
 yaml_version: 6
