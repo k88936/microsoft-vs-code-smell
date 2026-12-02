@@ -7,17 +7,17 @@ files:
   - name: task.py
     visible: true
     placeholders:
-      - offset: 882
+      - offset: 876
         length: 1423
         placeholder_text: |2-
               # TODO
               pass
-      - offset: 2370
+      - offset: 2364
         length: 357
         placeholder_text: |2-
               # TODO
               pass
-      - offset: 2761
+      - offset: 2755
         length: 68
         placeholder_text: |2-
               # TODO

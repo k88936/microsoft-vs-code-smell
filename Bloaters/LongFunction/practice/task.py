@@ -1,6 +1,6 @@
 # example input data, hardcoded for demo purpose
 from dataclasses import dataclass
-from typing import List, Dict
+from typing import List
 
 example_plays = {
     "hamlet": {"name": "Hamlet", "type": "tragedy"},
